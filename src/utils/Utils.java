@@ -1,3 +1,5 @@
+package utils;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -10,11 +12,12 @@ public class Utils {
         return stringName.toLowerCase();
     }
 
-    public static int getNumberInput() {
+    public static Integer getNumberInput() {
         Scanner scanner = new Scanner(System.in);
         while (true) {
             try {
-                return scanner.nextInt();
+                int input= scanner.nextInt();
+                return Integer.valueOf(input);
             } catch (InputMismatchException e) {
                 System.out.println("Please enter a valid number: ");
                 scanner.next();

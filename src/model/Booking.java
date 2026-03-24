@@ -1,11 +1,13 @@
+package model;
+
 public class Booking {
     private Guest guest;
     private Room room;
     private String checkIn;
     private String checkOut;
-    private int bookingID;
+    private Integer bookingID;
 
-    public Booking(String checkIn, String checkOut, int bookingID, Guest guest, Room room) {
+    public Booking(String checkIn, String checkOut, Integer bookingID, Guest guest, Room room) {
         this.guest = guest;
         this.room = room;
         this.checkIn = checkIn;
@@ -29,12 +31,12 @@ public class Booking {
         return checkOut;
     }
 
-    public int getBookingID() {
+    public Integer getBookingID() {
         return bookingID;
     }
 
     public void displayBooking() {
-        System.out.println("Guest Name: " + guest.getName() + ", Booking Id: " + getBookingID() + ", Room number: " + room.getNumber() + ", CheckIn time: " + getCheckIn() + ", CheckOut time: " + getCheckOut());
+        System.out.println("model.Guest Name: " + guest.getName() + ", model.Booking Id: " + getBookingID() + ", model.Room number: " + room.getNumber() + ", CheckIn time: " + getCheckIn() + ", CheckOut time: " + getCheckOut());
     }
 
 }

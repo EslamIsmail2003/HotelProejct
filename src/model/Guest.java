@@ -1,3 +1,5 @@
+package model;
+
 public class Guest {
 
     private String name;
@@ -24,7 +26,7 @@ public class Guest {
     }
 
     public void printGuestInfo() {
-        System.out.println("Guest Name: " + name + ", Guest ID: " + id + ", Guest Contact info: " + contact);
+        System.out.println("model.Guest Name: " + name + ", model.Guest ID: " + id + ", model.Guest Contact info: " + contact);
     }
 
 }

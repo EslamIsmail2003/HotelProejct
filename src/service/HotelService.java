@@ -1,10 +1,15 @@
-import javax.swing.*;
+package service;
+
+import model.Booking;
+import model.Guest;
+import model.Room;
+import utils.Utils;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 
-public class Hotel {
+public class HotelService {
     private HashMap<Integer, Room> rooms = new HashMap<>();
     private HashMap<Integer, Booking> bookings = new HashMap<>();
     private ArrayList<Guest> potentialGuests = new ArrayList<>();
@@ -41,7 +46,7 @@ public class Hotel {
     }
 
     public void bookRooms() {
-        System.out.println("Guest name: ");
+        System.out.println("model.Guest name: ");
         String guestName = Utils.getStringInput();
         System.out.println("Phone number: ");
         String phoneNumber = Utils.getStringInput();
@@ -60,13 +65,13 @@ public class Hotel {
         String checkIn = Utils.getStringInput();
         System.out.println("CheckOut date: ");
         String checkOut = Utils.getStringInput();
-        int bookingID = bookings.size() + 1;
+        Integer bookingID = bookings.size() + 1;
         if (selectedRoom != null) {
             Guest guest = new Guest(guestName, bookingID, phoneNumber);
             Booking booking = new Booking(checkIn, checkOut, bookingID, guest, selectedRoom);
             selectedRoom.setAvailable(false);
             addBooking(booking);
-            System.out.println("Booking Confirmed! ");
+            System.out.println("model.Booking Confirmed! ");
         } else {
             System.out.println("Sorry, We don't have available rooms for this type");
             System.out.println("Would you like to be added to the waitlist? (Yes/No): ");
@@ -89,7 +94,7 @@ public class Hotel {
 
     public void cancelBooking() {
         System.out.println("Please enter booking ID to cancel: ");
-        int id = Utils.getNumberInput();
+        Integer id = Utils.getNumberInput();
         Booking booking = bookings.get(id);
         if (booking == null) {
             System.out.println("Sorry, We couldn't find a booking with this ID");
@@ -100,7 +105,7 @@ public class Hotel {
         System.out.println("Are you sure you want to cancel this booking? (Yes/No)");
         String input = Utils.getStringInput();
             if (input.equalsIgnoreCase("yes")) {
-                System.out.println("Booking ID: " + id + " has been cancelled!");
+                System.out.println("model.Booking ID: " + id + " has been cancelled!");
                 bookings.remove(id);
                 booking.getRoom().setAvailable(true);
             } else if (input.equalsIgnoreCase("no")) {
@@ -109,7 +114,7 @@ public class Hotel {
         }
         public void checkOut(){
             System.out.println("Please enter booking ID to check out: ");
-            int id = Utils.getNumberInput();
+            Integer id = Utils.getNumberInput();
             Booking booking = bookings.get(id);
             if (booking == null){
                 System.out.println("Sorry, We couldn't find a booking with this ID");

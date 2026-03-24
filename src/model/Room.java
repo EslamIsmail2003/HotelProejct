@@ -1,12 +1,13 @@
+package model;
 
 public class Room {
-    private int number;
+    private Integer number;
     private String type;
     private double price;
     private boolean availability;
 
 
-    public Room(String type, int number, double price, boolean availability) {
+    public Room(String type, Integer number, double price, boolean availability) {
         this.number = number;
         this.type = type;
         this.price = price;
@@ -18,7 +19,7 @@ public class Room {
         return type;
     }
 
-    public int getNumber() {
+    public Integer getNumber() {
         return number;
     }
 
